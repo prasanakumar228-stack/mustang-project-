@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelby Mustang GT500 — The American Legend</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#D71920',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#C00014',
+            'surface': '#090909',
+            'on-surface': '#FFFFFF',
+            'surface-secondary': '#151515',
+            'surface-card': '#1C1C1C',
+            'on-surface-variant': '#B8B8B8',
+            'outline': '#303030',
+            'outline-variant': '#474646',
+            'accent-tint': '#410002',
+          },
+          borderRadius: {
+            'none': '0px', 'sm': '2px', 'DEFAULT': '4px', 'md': '6px', 'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
+            'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '96px', 'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Bebas Neue"', 'sans-serif'],
+            'headline': ['"Bebas Neue"', 'sans-serif'],
+            'title': ['"Bebas Neue"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '2px' }],
+            'display-xl-mobile': ['40px', { lineHeight: '42px', letterSpacing: '1px' }],
+            'display-lg': ['64px', { lineHeight: '64px', letterSpacing: '1.5px' }],
+            'display-lg-mobile': ['40px', { lineHeight: '42px', letterSpacing: '1px' }],
+            'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '1px' }],
+            'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0.75px' }],
+            'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '0.75px' }],
+            'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '1px' }],
+            'body-lg': ['18px', { lineHeight: '28px' }],
+            'body-md': ['15px', { lineHeight: '24px' }],
+            'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '2px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms', 'surface-enter': '350ms', 'surface-exit': '200ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1;
+      overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .animate-scroll-cue { animation: scrollPulse 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-scroll-cue { animation: none; } }
+    html { scroll-padding-top: 5rem; }
+    .form-input:focus { outline: none; border-color: #D71920; box-shadow: 0 0 0 2px rgba(215,25,32,0.35); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="site-navbar" class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur border-b border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-1 h-7 bg-primary" aria-hidden="true"></span>
+          <span class="font-display text-title-lg uppercase tracking-widest text-on-surface">SHELBY GT500</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-sm uppercase text-on-surface hover:text-on-surface-variant transition-colors duration-state-change">HOME</a>
+          <a href="#history" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">HISTORY</a>
+          <a href="#engine" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">ENGINE</a>
+          <a href="#performance" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">PERFORMANCE</a>
+          <a href="#gallery" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">GALLERY</a>
+          <a href="#legacy" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">LEGACY</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-gutter-sm rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+            <span class="font-label text-label-lg">EXPLORE THE LEGEND</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline bg-surface-secondary text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden bg-surface-secondary border-t border-outline px-page-margin py-gutter-lg">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-md">
+          <a href="#home" class="font-label text-label-lg uppercase text-on-surface py-gutter-xs border-b border-outline">HOME</a>
+          <a href="#history" class="font-label text-label-lg uppercase text-on-surface-variant py-gutter-xs border-b border-outline">HISTORY</a>
+          <a href="#engine" class="font-label text-label-lg uppercase text-on-surface-variant py-gutter-xs border-b border-outline">ENGINE</a>
+          <a href="#performance" class="font-label text-label-lg uppercase text-on-surface-variant py-gutter-xs border-b border-outline">PERFORMANCE</a>
+          <a href="#gallery" class="font-label text-label-lg uppercase text-on-surface-variant py-gutter-xs border-b border-outline">GALLERY</a>
+          <a href="#legacy" class="font-label text-label-lg uppercase text-on-surface-variant py-gutter-xs">LEGACY</a>
+          <a href="#contact" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-sm font-label text-label-lg uppercase mt-gutter-sm">EXPLORE THE LEGEND</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO -->
+      <section id="home" class="relative min-h-screen flex items-end md:items-center pt-28 pb-20 overflow-hidden bg-surface">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVY85s30gysaEw3-Li93WYPkSN76PW3D2leyIrXE-3Ld4vERJwtCns5WpHHPyhKB2x5c31vO306niiN9dKh_WaL0r9HoQO3ihA800phLi-yVvQTT7yahlQBHk6DYK8dtasesocXzdpN4AoVcdL5M3rvi5XwYi7a_Hftf8ui_wWUPN3JIulyBQZyjBHpZJlCJL4MHSNUV3SgZCpPizvCeClaprB0ppW1EZoF1A5mJsUba2afg" alt="Black Ford Mustang Shelby GT500 front three-quarter studio photograph with red ambient lighting" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-surface/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface/70"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-page-margin">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-0.5 bg-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-on-surface">THE LEGEND OF AMERICAN MUSCLE</span>
+            </div>
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface text-balance">SHELBY GT500</h1>
+            <p class="font-title text-title-lg uppercase text-on-surface tracking-wider">BORN TO DOMINATE. BUILT TO BE REMEMBERED.</p>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              From the streets of 1967 to the modern racetrack, discover the story of a machine that redefined American performance.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#history" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-xl py-gutter-md rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+                <span class="font-label text-label-lg">EXPLORE THE HISTORY</span>
+              </a>
+              <a href="#engine" class="inline-flex items-center justify-center bg-surface-secondary text-on-surface border border-outline-variant hover:border-on-surface hover:bg-surface-card px-gutter-xl py-gutter-md rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="font-label text-label-lg">DISCOVER THE ENGINE</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#introduction" aria-label="Scroll to introduction" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm uppercase">Scroll</span>
+          <span class="material-symbols-outlined text-title-lg animate-scroll-cue" aria-hidden="true">south</span>
+        </a>
+      </section>
+
+      <!-- 2. INTRODUCTION -->
+      <section id="introduction" class="bg-surface-secondary border-t border-outline py-16 md:py-section">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 relative">
+            <div class="aspect-4/3 bg-surface-card border border-outline rounded-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvaWqAQLcFTL4PvMq3CmLaec8HNjLrRx_AHIdcBgDK3iqU68yywlbKmY4Vu4iS8NU5sen9puENglq9F6NU8-ccOHfi2yOY_NBg3ZVl8A40qBD9PaBzizY_qyMEYlfjorY0E9km5b4KeZzdcn2hu55Jgpwj0BwZshaHD6Yace5-9DWgqUU8xiobNqtGXya8auxhzPRL4m0MJtgjypnYDLD3qk_MMD2RGFmPAM4H2LiJkUgwbxvdOdFko_Q" alt="Classic 1967 Ford Mustang Shelby GT500 fastback in black with white racing stripes" class="w-full h-full object-cover">
+            </div>
+            <div class="mt-gutter-md flex items-center justify-between border-t border-outline pt-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">1967 SHELBY GT500 FASTBACK</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">428 CU-IN V8</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div>
+              <span class="inline-block font-label text-label-sm uppercase bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-sm">THE AMERICAN ICON</span>
+            </div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">NOT JUST A MACHINE. A LEGACY.</h2>
+            <div class="w-16 h-0.5 bg-primary" aria-hidden="true"></div>
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p class="font-body text-body-lg text-on-surface text-pretty">
+                Some cars are built for transportation. Some are built for performance. But a rare few are built to become legends.
+              </p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">The Shelby Mustang GT500 is one of them.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Born from the vision of Carroll Shelby and Ford's ambition to create something extraordinary, the GT500 became a symbol of American muscle, engineering, and racing heritage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HISTORY -->
+      <section id="history" class="bg-surface border-t border-outline py-16 md:py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-outline pb-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">1967 — 2022 CHRONICLE</span>
+              </div>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">THE HISTORY OF A LEGEND</h2>
+            </div>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-md text-pretty">More than five decades of power, passion and performance.</p>
+          </div>
+
+          <!-- Era selector -->
+          <div role="tablist" aria-label="Shelby GT500 Generations" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-sm">
+            <button type="button" role="tab" aria-selected="true" data-era="0" class="era-tab bg-primary text-on-primary border border-primary px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">1967</span>
+              <span class="block font-label text-label-sm uppercase opacity-90">The Birth</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="1" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">1968</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">King of Road</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="2" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">2007</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">The Return</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="3" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">2011–2012</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">More Power</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="4" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">2013–2014</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">662 HP Era</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="5" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">2020</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">Modern Beast</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-era="6" class="era-tab bg-surface-card text-on-surface border border-outline hover:border-outline-variant px-gutter-md py-gutter-md rounded-sm text-left transition-colors duration-state-change">
+              <span class="block font-display text-title-lg tabular-nums">2022</span>
+              <span class="block font-label text-label-sm uppercase text-on-surface-variant">Heritage</span>
+            </button>
+          </div>
+
+          <!-- Milestone spotlight -->
+          <div id="timeline-stage" class="bg-surface-secondary border border-outline rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 aspect-video bg-surface-card overflow-hidden">
+              <img id="stage-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAvaWqAQLcFTL4PvMq3CmLaec8HNjLrRx_AHIdcBgDK3iqU68yywlbKmY4Vu4iS8NU5sen9puENglq9F6NU8-ccOHfi2yOY_NBg3ZVl8A40qBD9PaBzizY_qyMEYlfjorY0E9km5b4KeZzdcn2hu55Jgpwj0BwZshaHD6Yace5-9DWgqUU8xiobNqtGXya8auxhzPRL4m0MJtgjypnYDLD3qk_MMD2RGFmPAM4H2LiJkUgwbxvdOdFko_Q" alt="1967 Shelby GT500 Fastback" class="w-full h-full object-cover transition-opacity duration-surface-enter">
+            </div>
+            <div class="lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span id="stage-year" class="inline-block font-label text-label-lg bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-sm tabular-nums">1967</span>
+                  <span class="h-px flex-1 bg-outline"></span>
+                </div>
+                <h3 id="stage-title" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">THE BIRTH OF THE LEGEND</h3>
+                <ul id="stage-bullets" class="flex flex-col gap-gutter-sm text-on-surface-variant font-body text-body-md"></ul>
+              </div>
+              <div class="pt-gutter-md border-t border-outline flex items-center justify-between">
+                <span id="stage-counter" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">MILESTONE 01 / 07</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" id="prev-era" aria-label="Previous milestone" class="w-10 h-10 rounded-sm border border-outline bg-surface-card text-on-surface hover:border-primary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">west</span>
+                  </button>
+                  <button type="button" id="next-era" aria-label="Next milestone" class="w-10 h-10 rounded-sm border border-outline bg-surface-card text-on-surface hover:border-primary flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">east</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generation cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <article data-era-card="0" class="era-card bg-surface-card border border-primary rounded-sm overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+              <div class="aspect-video bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvaWqAQLcFTL4PvMq3CmLaec8HNjLrRx_AHIdcBgDK3iqU68yywlbKmY4Vu4iS8NU5sen9puENglq9F6NU8-ccOHfi2yOY_NBg3ZVl8A40qBD9PaBzizY_qyMEYlfjorY0E9km5b4KeZzdcn2hu55Jgpwj0BwZshaHD6Yace5-9DWgqUU8xiobNqtGXya8auxhzPRL4m0MJtgjypnYDLD3qk_MMD2RGFmPAM4H2LiJkUgwbxvdOdFko_Q" alt="1967 Shelby GT500" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">1967</span>
+                <h4 class="font-title text-title-lg uppercase text-on-surface">THE BIRTH OF THE LEGEND</h4>
+                <p class="font-body text-body-md text-on-surface-variant">428 cu-in V8 · Shelby-Ford partnership.</p>
+              </div>
+            </article>
+
+            <article data-era-card="1" class="era-card bg-surface-card border border-outline hover:border-primary rounded-sm overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+              <div class="aspect-video bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZSri72CyAEsJGDftddxgtOF6AMj7jbbZIxsU18k_4WHrZ377IUi0R3BZZh-8vqJXwfgQdNJHYoQJ7RqPYgiYuScfgJF_2uhdt6NYXmFkEFe4uSMMJkdSGy2bEatH83-Qoop5CcrMXBzwslGgaiH_igbK3qVDFxPLAIQ2TqSh-6LoTq0u_oNd_6WzZWVxatAINsWzyeMwk-E53VMxkXlCqa0gBlkj1stPDDejLv8N3zuT9c_Vmwg" alt="1968 Shelby GT500KR King of the Road" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">1968</span>
+                <h4 class="font-title text-title-lg uppercase text-on-surface">KING OF THE ROAD</h4>
+                <p class="font-body text-body-md text-on-surface-variant">GT500KR · 428 Cobra Jet V8.</p>
+              </div>
+            </article>
+
+            <article data-era-card="2" class="era-card bg-surface-card border border-outline hover:border-primary rounded-sm overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+              <div class="aspect-video bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKsEETczSSoOUjdvlZcz9RjfKJB8oniU6ohBpqQRvs5yw6Yk4Vb3PGM8Qij_T2bsQPyOFYjeknJl0qun0PfQVMtmfByoQCEEgcORrrzAhIx3xsnvGr92OexE0h9le5gnVaQt9RE11TJBkPejDjFfO16g7A_zeX1FqDPZSniyAOlVBXASHnLdB912r4ic_4eb4LKD9fsrfV1iQqhSpmCPfV2LDIy243ri430BF0srtUBAps-g" alt="2007 Shelby GT500" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">2007</span>
+                <h4 class="font-title text-title-lg uppercase text-on-surface">THE LEGEND RETURNS</h4>
+                <p class="font-body text-body-md text-on-surface-variant">Supercharged 5.4L V8 · 500 HP.</p>
+              </div>
+            </article>
+
+            <article data-era-card="3" class="era-card bg-surface-card border border-outline hover:border-primary rounded-sm overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+              <div class="aspect-video bg-surface-secondary overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkF4UrhzBIQhIrOsSpUYdnCYO-bktECJ82FXCaVVFU4PZwlDkFH1E1sIjaL3JFEIk92KOjpiqmXyrvkT791EYQEUc0W65MZC9_cdTzUeo3shcYgwv0-Zn2-eXK3QN1IeMMoG7zP9PGVwBlmPMuaFGSgpWEGZkFoFac1fuo60ECuIWDUB8veZxFlf-bgu-BF4oLwzHiZ7NVtzw39ALi-7p4kz6QVYOAdZ6w1DEoPG9TG63rEA" alt="2011 Shelby GT500" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">2011–2012</span>
+                <h4 class="font-title text-title-lg uppercase text-on-surface">MORE POWER</h4>
+                <p class="font-body text-body-md text-on-surface-variant">Aluminium-block 5.4L V8 · 550 HP.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ENGINE -->
+      <section id="engine" class="bg-surface-secondary border-t border-outline py-16 md:py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">HAND-BUILT POWERTRAIN</span>
+              </div>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">THE HEART OF THE BEAST</h2>
+            </div>
+            <p class="font-body text-body-lg text-on-surface-variant">5.2 litres of pure American engineering.</p>
+          </div>
+
+          <div class="relative aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4zlFb7L_ufhkZ-5yUuh62Nxhg3tlDcOQoN9do_iLFjrVCisG2tjiWtdWI2AYgb5uXev8klb-lBZngjjCvZiYXvwTe1EHYT3KtG-doKrEba2qDICwZBdPbooxV9VZq1sC1J5UElzqJtvuyi4jc_pX1JROHkBWsJXxMYkDXEkDLYmdKrYYoW4J7nPpDZIgn41cdZOo4YgJFPqYlFrmEbIwx5FK4wPaFMQU0_Mwg5Gxo4UuwfvvsD_5ndfJvBQ" alt="Shelby GT500 Predator 5.2L supercharged V8 engine bay" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg">
+              <span class="inline-block font-label text-label-sm uppercase bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-sm mb-gutter-xs">PREDATOR V8</span>
+              <p class="font-title text-title-lg uppercase text-on-surface">2.65L ROOTS-TYPE SUPERCHARGER · HAND-ASSEMBLED IN ROMEO, MICHIGAN</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="h-full bg-surface-card border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-4 h-0.5 bg-primary" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Output</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-body-lg" aria-hidden="true">bolt</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-display text-display-lg-mobile md:text-display-lg tabular-nums text-on-surface">760 HP</p>
+                <p class="font-label text-label-lg uppercase text-on-surface-variant">MAXIMUM HORSEPOWER</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-card border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-4 h-0.5 bg-primary" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Force</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-body-lg" aria-hidden="true">engineering</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-display text-display-lg-mobile md:text-display-lg tabular-nums text-on-surface">625 LB-FT</p>
+                <p class="font-label text-label-lg uppercase text-on-surface-variant">MAXIMUM TORQUE</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-card border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-4 h-0.5 bg-primary" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Architecture</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-body-lg" aria-hidden="true">settings</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-display text-display-lg-mobile md:text-display-lg tabular-nums text-on-surface">5.2 L</p>
+                <p class="font-label text-label-lg uppercase text-on-surface-variant">SUPERCHARGED V8</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-card border border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-4 h-0.5 bg-primary" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm uppercase text-on-surface-variant">Limit</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-body-lg" aria-hidden="true">speed</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-display text-display-lg-mobile md:text-display-lg tabular-nums text-on-surface">7,500 RPM</p>
+                <p class="font-label text-label-lg uppercase text-on-surface-variant">REDLINE</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PERFORMANCE -->
+      <section id="performance" class="bg-surface border-t border-outline py-16 md:py-section">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">TRACK TELEMETRY</span>
+            </div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">ENGINEERED FOR THE APEX</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Paired with a Tremec 7-speed dual-clutch transmission, MagneRide active damping, and carbon-fiber track aero, the GT500 translates raw American muscle into surgical lap-time precision.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+              <div class="bg-surface-card border border-outline rounded-sm p-gutter-md">
+                <p class="font-display text-headline-md text-on-surface tabular-nums">3.3 SEC</p>
+                <p class="font-label text-label-sm uppercase text-on-surface-variant">0–60 MPH</p>
+              </div>
+              <div class="bg-surface-card border border-outline rounded-sm p-gutter-md">
+                <p class="font-display text-headline-md text-on-surface tabular-nums">10.7 SEC</p>
+                <p class="font-label text-label-sm uppercase text-on-surface-variant">Quarter Mile</p>
+              </div>
+              <div class="bg-surface-card border border-outline rounded-sm p-gutter-md">
+                <p class="font-display text-headline-md text-on-surface tabular-nums">180 MPH</p>
+                <p class="font-label text-label-sm uppercase text-on-surface-variant">Top Speed</p>
+              </div>
+              <div class="bg-surface-card border border-outline rounded-sm p-gutter-md">
+                <p class="font-display text-headline-md text-on-surface tabular-nums">80 MS</p>
+                <p class="font-label text-label-sm uppercase text-on-surface-variant">DCT Shift Time</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD140BVtBHT6iHyiHM4RkSuMd0yaeihZRBAq1rhQMA10k4VkifA6kS2B2eR-ML-4kdz6m9nnGWHf50F6zBlAGemjPFkcGi1hdD12DEnXnySPb9hX9XDnJULGEVu7x4tgRuqX6qLmtuiZBFLtmpCn-vj8e1oj1gwQL4V3LFq5lxf__E6t_jqIFRvgagIOFkjEBIetrYE0cQIZ-qNiQyJUNVoXPHLMiElvisHn-7jJs0ntOl0465uv0PGTYbSvk9LW9yE" alt="Shelby GT500 cornering on an asphalt racetrack at twilight" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GALLERY -->
+      <section id="gallery" class="bg-surface-secondary border-t border-outline py-16 md:py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-sm uppercase text-on-surface-variant">EDITORIAL ARCHIVE</span>
+              </div>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">THE GALLERY</h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Five decades of silhouette, stance, and motorsport detail.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <figure class="md:col-span-8 aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVY85s30gysaEw3-Li93WYPkSN76PW3D2leyIrXE-3Ld4vERJwtCns5WpHHPyhKB2x5c31vO306niiN9dKh_WaL0r9HoQO3ihA800phLi-yVvQTT7yahlQBHk6DYK8dtasesocXzdpN4AoVcdL5M3rvi5XwYi7a_Hftf8ui_wWUPN3JIulyBQZyjBHpZJlCJL4MHSNUV3SgZCpPizvCeClaprB0ppW1EZoF1A5mJsUba2afg" alt="Black Shelby GT500 studio front three-quarter angle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+            <figure class="md:col-span-4 aspect-video md:aspect-auto bg-surface-card border border-outline rounded-sm overflow-hidden group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvaWqAQLcFTL4PvMq3CmLaec8HNjLrRx_AHIdcBgDK3iqU68yywlbKmY4Vu4iS8NU5sen9puENglq9F6NU8-ccOHfi2yOY_NBg3ZVl8A40qBD9PaBzizY_qyMEYlfjorY0E9km5b4KeZzdcn2hu55Jgpwj0BwZshaHD6Yace5-9DWgqUU8xiobNqtGXya8auxhzPRL4m0MJtgjypnYDLD3qk_MMD2RGFmPAM4H2LiJkUgwbxvdOdFko_Q" alt="1967 Shelby GT500 Fastback" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+            <figure class="md:col-span-4 aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiGSEgDJJK8mp0wQ8z26dP-XlokqNBxOas2lh1xM4ouF1fH6EZdYuVO8T7k0fn3nOFpmM55Fytq0H4-V4Oq9PzrjvrXGlXEeLGkZHFzytypCY0k8FiUekYlhi37z9B2z7he5VvuhXfmWb1DGV27p26JKL0Pale5bOKpsXawlzFEwSFpX3bVGZWgeiYlV42Yfm8TZJTY8nDsOLkoQte_17tHgiP1GoKo91RJFnAJVROtBcikL-z4s5DHA" alt="2020 Shelby GT500 in Oxford White with black stripes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+            <figure class="md:col-span-4 aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX21ZLecGSoAWP5jguL87PtVv_Dw_FJt4_9lPB2Iaz-wOJtk7l7pJ_Xh41xW5anFircwGPbZmtwaVHlQPQAIO-3wU2QD8DQnL5zIwkl73tjZr2hWzWdc69qykLXmxtl83VTM0dAkXN51dRY1tyaj_qG9K1jOJgvE8zfABigzCavqjWr89ycTuArSbSzz7_O6ve9lhJ2igjIovSQkSmDrSzFGPogEbyDuY15Sqfy03K0ARa2hV8TVZIaQ" alt="2022 Shelby GT500 Heritage Edition in Brittany Blue" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+            <figure class="md:col-span-4 aspect-video bg-surface-card border border-outline rounded-sm overflow-hidden group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4zlFb7L_ufhkZ-5yUuh62Nxhg3tlDcOQoN9do_iLFjrVCisG2tjiWtdWI2AYgb5uXev8klb-lBZngjjCvZiYXvwTe1EHYT3KtG-doKrEba2qDICwZBdPbooxV9VZq1sC1J5UElzqJtvuyi4jc_pX1JROHkBWsJXxMYkDXEkDLYmdKrYYoW4J7nPpDZIgn41cdZOo4YgJFPqYlFrmEbIwx5FK4wPaFMQU0_Mwg5Gxo4UuwfvvsD_5ndfJvBQ" alt="Predator 5.2L Supercharged V8 engine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LEGACY -->
+      <section id="legacy" class="bg-surface border-t border-outline py-16 md:py-section">
+        <div class="max-w-4xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <div class="w-24 h-24 rounded-sm border border-outline bg-surface-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrABnHVsseSABV6lROQdFTpIqF3yungk6jAyDv6dmUn-gUy7Wy4bd1CfshaSEKHZp5m6aLkrf2guQH9rkgQR5cNirmWILnIu6m1Bo-x4MFwppxYcgfNqBADtfwqLSSsQN6_L5b_lVUuGBgTKX_3rBRmTntyikBW22Edf0fPskdqSzCTfAodt5640_CH64sMnzOxrn3qxGkzJgzYs0BugZkXqjxRlFcy_DYMs3zNHqfLE_0Vd2sTXp1aQDf0" alt="Minimalist chrome Mustang emblem" class="w-full h-full object-cover">
+          </div>
+          <span class="inline-block font-label text-label-sm uppercase bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-sm">CARROLL SHELBY · 1967–2022</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">"YESTERDAY'S HISTORY. TOMORROW'S BENCHMARK."</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Every GT500 carries the unmistakable spirit of Carroll Shelby—unapologetic American horsepower refined for the world's most demanding circuits.
+          </p>
+          <a href="#home" class="inline-flex items-center gap-gutter-sm bg-surface-secondary text-on-surface border border-outline-variant hover:border-on-surface hover:bg-surface-card px-gutter-xl py-gutter-md rounded-sm uppercase tracking-widest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north</span>
+            <span class="font-label text-label-lg">BACK TO TOP</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT FORM -->
+      <section id="contact" class="bg-surface-secondary border-t border-outline py-16 md:py-section">
+        <div class="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm text-center items-center">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">STAY IN THE LOOP</span>
+              <span class="w-6 h-0.5 bg-primary" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">GET THE GT500 STORY</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose">Leave your details and we'll send you the archive, event invitations and new release news.</p>
+          </div>
+
+          <form id="lead-form" novalidate class="bg-surface-card border border-outline rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="name" class="font-label text-label-sm uppercase text-on-surface-variant">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" class="form-input w-full bg-surface-secondary text-on-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary transition-colors duration-state-change">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="email" class="font-label text-label-sm uppercase text-on-surface-variant">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="form-input w-full bg-surface-secondary text-on-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary transition-colors duration-state-change">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="phone" class="font-label text-label-sm uppercase text-on-surface-variant">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 0000" class="form-input w-full bg-surface-secondary text-on-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md placeholder:text-on-surface-variant/60 focus:border-primary transition-colors duration-state-change">
+            </div>
+
+            <p id="form-message" role="status" aria-live="polite" class="hidden font-body text-body-md"></p>
+
+            <button id="submit-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed px-gutter-xl py-gutter-md rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span class="font-label text-label-lg">SUBMIT</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-outline py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-center justify-between gap-gutter-md text-center md:text-left">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-1 h-5 bg-primary" aria-hidden="true"></span>
+          <span class="font-display text-title-lg uppercase tracking-widest text-on-surface">SHELBY GT500</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">Editorial Documentary Archive · 1967–2022</p>
+        <div class="flex flex-wrap justify-center items-center gap-gutter-lg">
+          <a href="#history" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface">HISTORY</a>
+          <a href="#engine" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface">ENGINE</a>
+          <a href="#performance" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface">PERFORMANCE</a>
+          <a href="#gallery" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface">GALLERY</a>
+          <a href="#contact" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface">CONTACT</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // ---------- Mobile menu ----------
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // ---------- Timeline ----------
+      var eras = [
+        {
+          year: '1967',
+          title: 'THE BIRTH OF THE LEGEND',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAvaWqAQLcFTL4PvMq3CmLaec8HNjLrRx_AHIdcBgDK3iqU68yywlbKmY4Vu4iS8NU5sen9puENglq9F6NU8-ccOHfi2yOY_NBg3ZVl8A40qBD9PaBzizY_qyMEYlfjorY0E9km5b4KeZzdcn2hu55Jgpwj0BwZshaHD6Yace5-9DWgqUU8xiobNqtGXya8auxhzPRL4m0MJtgjypnYDLD3qk_MMD2RGFmPAM4H2LiJkUgwbxvdOdFko_Q',
+          alt: '1967 Shelby GT500 Fastback',
+          bullets: ['Introduction of the original Shelby GT500.', '428 cubic-inch V8 engine.', 'Created through the Shelby-Ford partnership.']
+        },
+        {
+          year: '1968',
+          title: 'KING OF THE ROAD',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDZSri72CyAEsJGDftddxgtOF6AMj7jbbZIxsU18k_4WHrZ377IUi0R3BZZh-8vqJXwfgQdNJHYoQJ7RqPYgiYuScfgJF_2uhdt6NYXmFkEFe4uSMMJkdSGy2bEatH83-Qoop5CcrMXBzwslGgaiH_igbK3qVDFxPLAIQ2TqSh-6LoTq0u_oNd_6WzZWVxatAINsWzyeMwk-E53VMxkXlCqa0gBlkj1stPDDejLv8N3zuT9c_Vmwg',
+          alt: '1968 Shelby GT500KR King of the Road',
+          bullets: ['Introduction of the GT500KR.', '428 Cobra Jet V8.', 'One of the most recognisable classic Shelby models.']
+        },
+        {
+          year: '2007',
+          title: 'THE LEGEND RETURNS',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBKsEETczSSoOUjdvlZcz9RjfKJB8oniU6ohBpqQRvs5yw6Yk4Vb3PGM8Qij_T2bsQPyOFYjeknJl0qun0PfQVMtmfByoQCEEgcORrrzAhIx3xsnvGr92OexE0h9le5gnVaQt9RE11TJBkPejDjFfO16g7A_zeX1FqDPZSniyAOlVBXASHnLdB912r4ic_4eb4LKD9fsrfV1iQqhSpmCPfV2LDIy243ri430BF0srtUBAps-g',
+          alt: '2007 Ford Mustang Shelby GT500',
+          bullets: ['Modern GT500 returns.', 'Supercharged 5.4L V8.', '500 horsepower.']
+        },
+        {
+          year: '2011–2012',
+          title: 'MORE POWER',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCkF4UrhzBIQhIrOsSpUYdnCYO-bktECJ82FXCaVVFU4PZwlDkFH1E1sIjaL3JFEIk92KOjpiqmXyrvkT791EYQEUc0W65MZC9_cdTzUeo3shcYgwv0-Zn2-eXK3QN1IeMMoG7zP9PGVwBlmPMuaFGSgpWEGZkFoFac1fuo60ECuIWDUB8veZxFlf-bgu-BF4oLwzHiZ7NVtzw39ALi-7p4kz6QVYOAdZ6w1DEoPG9TG63rEA',
+          alt: '2011 Ford Mustang Shelby GT500',
+          bullets: ['Aluminium-block 5.4L supercharged V8.', '550 horsepower.']
+        },
+        {
+          year: '2013–2014',
+          title: 'THE 662 HP ERA',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBu3XdVBYWFys8wIiFrKVeeCVo24GO8MgErLhQ-kI6rdnEAG-AxfVOPs8XHeU5y0yplFvIce0lSORy2LVlxK4O8ky4lCWMZAU6IaTI6dNme4CunjJ3FmLkPzk2yP--4mJYXg-meL-iTeE4K9rKbCvgioRMO_n21whLwheVTY-6yN-LmyNT7h8lYN3bPbQIym4gmGileASz3goeOMzYHVg1MEg9Ea4IjwQRNDeU1tG5RYG69bQ',
+          alt: '2013 Ford Mustang Shelby GT500',
+          bullets: ['5.8L supercharged V8.', '662 horsepower.']
+        },
+        {
+          year: '2020',
+          title: 'THE MODERN BEAST',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCiGSEgDJJK8mp0wQ8z26dP-XlokqNBxOas2lh1xM4ouF1fH6EZdYuVO8T7k0fn3nOFpmM55Fytq0H4-V4Oq9PzrjvrXGlXEeLGkZHFzytypCY0k8FiUekYlhi37z9B2z7he5VvuhXfmWb1DGV27p26JKL0Pale5bOKpsXawlzFEwSFpX3bVGZWgeiYlV42Yfm8TZJTY8nDsOLkoQte_17tHgiP1GoKo91RJFnAJVROtBcikL-z4s5DHA',
+          alt: '2020 Ford Mustang Shelby GT500',
+          bullets: ['New-generation Shelby GT500.', '5.2L Predator supercharged V8.', '760 horsepower.']
+        },
+        {
+          year: '2022',
+          title: 'THE HERITAGE CHAPTER',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCX21ZLecGSoAWP5jguL87PtVv_Dw_FJt4_9lPB2Iaz-wOJtk7l7pJ_Xh41xW5anFircwGPbZmtwaVHlQPQAIO-3wU2QD8DQnL5zIwkl73tjZr2hWzWdc69qykLXmxtl83VTM0dAkXN51dRY1tyaj_qG9K1jOJgvE8zfABigzCavqjWr89ycTuArSbSzz7_O6ve9lhJ2igjIovSQkSmDrSzFGPogEbyDuY15Sqfy03K0ARa2hV8TVZIaQ',
+          alt: '2022 Shelby GT500 Heritage Edition in Brittany Blue',
+          bullets: ['Heritage Edition.', 'Brittany Blue exterior with Wimbledon White racing stripes.', 'End of the modern factory GT500 generation.']
+        }
+      ];
+
+      var currentIdx = 0;
+      var stageImg = document.getElementById('stage-image');
+      var stageYear = document.getElementById('stage-year');
+      var stageTitle = document.getElementById('stage-title');
+      var stageBullets = document.getElementById('stage-bullets');
+      var stageCounter = document.getElementById('stage-counter');
+      var tabs = document.querySelectorAll('.era-tab');
+      var cards = document.querySelectorAll('.era-card');
+
+      function selectEra(idx) {
+        currentIdx = (idx + eras.length) % eras.length;
+        var era = eras[currentIdx];
+        if (stageImg) { stageImg.src = era.image; stageImg.alt = era.alt; }
+        if (stageYear) stageYear.textContent = era.year;
+        if (stageTitle) stageTitle.textContent = era.title;
+        if (stageCounter) stageCounter.textContent = 'MILESTONE 0' + (currentIdx + 1) + ' / 0' + eras.length;
+        if (stageBullets) {
+          stageBullets.innerHTML = era.bullets.map(function (b) {
+            return '<li class="flex items-start gap-gutter-sm"><span class="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0" aria-hidden="true"></span><span>' + b + '</span></li>';
+          }).join('');
+        }
+        tabs.forEach(function (tab, i) {
+          var active = i === currentIdx;
+          tab.setAttribute('aria-selected', String(active));
+          tab.classList.toggle('bg-primary', active);
+          tab.classList.toggle('text-on-primary', active);
+          tab.classList.toggle('border-primary', active);
+          tab.classList.toggle('bg-surface-card', !active);
+          tab.classList.toggle('text-on-surface', !active);
+          tab.classList.toggle('border-outline', !active);
+        });
+        cards.forEach(function (card, i) {
+          var active = i === currentIdx;
+          card.classList.toggle('border-primary', active);
+          card.classList.toggle('border-outline', !active);
+        });
+      }
+
+      tabs.forEach(function (tab, i) { tab.addEventListener('click', function () { selectEra(i); }); });
+      cards.forEach(function (card, i) {
+        card.addEventListener('click', function () {
+          selectEra(i);
+          document.getElementById('timeline-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      var prevBtn = document.getElementById('prev-era');
+      var nextBtn = document.getElementById('next-era');
+      if (prevBtn) prevBtn.addEventListener('click', function () { selectEra(currentIdx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { selectEra(currentIdx + 1); });
+      selectEra(0);
+
+      // ---------- Form → Google Apps Script ----------
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXeKyEiMUG8W2_6-mIbphr7gAJDE6nBq7cC9s0FT7LvMbRNkYcItbbrYhL0pG1mH3x/exec";
+
+      var form = document.getElementById('lead-form');
+      var submitBtn = document.getElementById('submit-btn');
+      var msg = document.getElementById('form-message');
+
+      function showMessage(text, isError) {
+        msg.textContent = text;
+        msg.className = 'font-body text-body-md ' + (isError ? 'text-primary' : 'text-on-surface');
+        msg.classList.remove('hidden');
+      }
+      function showSuccess() {
+        showMessage('Thank you. Your details have been received.', false);
+        form.reset();
+        submitBtn.disabled = false;
+      }
+      function showError() {
+        showMessage('Something went wrong. Please try again.', true);
+        submitBtn.disabled = false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+
+        if (!name || !email || !phone) {
+          showMessage('Please fill in name, email and phone.', true);
+          return;
+        }
+
+        submitBtn.disabled = true;
+        msg.classList.add('hidden');
+
+        var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(() => showSuccess())
+          .catch(() => showError());
+      });
+    })();
+  </script>
+</body>
+</html>
